@@ -8,7 +8,7 @@ A Portolan spatial-data catalog from **Overture Maps Foundation**: git-sourced m
 
 | Dataset | What it is | Access |
 |---|---|---|
-| **Points of interest (Overture Places)** (`places`) | Overture Maps global Places theme: planet-scale points of interest (businesses, amenities, services) with names, categories, and confidence. Cloud-native GeoParquet read in place directly from Overture's own public S3 release (s3://overturemaps-us-west-2/...); the data never leaves Overture's bucket and is not copied here. This Portolan catalog publishes only the discovery metadata and a query hint — DuckDB reads the remote Parquet over httpfs and filters to the area of interest at query time. | remote GeoParquet (`read_parquet`) |
+| **Points of interest (Overture Places)** (`places`) | Overture Maps global Places theme: planet-scale points of interest (businesses, amenities, services) with names, categories, and confidence. Cloud-native GeoParquet read in place directly from Overture's own public S3 release (s3://overturemaps-us-west-2/...); the data never leaves Overture's bucket and is not copied here. This Portolan catalog publishes only the discovery metadata and a query hint — DuckDB reads the remote Parquet over httpfs and filters to the area of interest at query time. Planet-scale: bbox is the whole world (data read in place from Overture's public S3). | remote GeoParquet (`read_parquet`) |
 
 ## Read it — no credentials, no server
 
