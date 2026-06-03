@@ -1,0 +1,61 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.0.0",
+  "id": "overture",
+  "title": "🌍 Overture Maps Foundation (Portolan catalog)",
+  "description": "A Portolan catalog: git-sourced STAC + Apache Iceberg metadata, published to object storage as a static Iceberg REST catalog (ATTACH) + STAC + OGC API - Records + direct download. Data from Overture Maps Foundation.",
+  "portolan:catalog_type": "iceberg-rest-static",
+  "portolan:iceberg_endpoint": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog",
+  "portolan:datasets": 1,
+  "portolan:contributions": {
+    "via": "github",
+    "repo": "https://github.com/jatorre/portolan-overture-catalog",
+    "issues_url": "https://github.com/jatorre/portolan-overture-catalog/issues",
+    "accepts": [
+      "issue",
+      "pull_request"
+    ]
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/records/catalog.json",
+      "type": "application/json",
+      "title": "Same catalogue as OGC API - Records"
+    },
+    {
+      "rel": "feedback",
+      "href": "https://github.com/jatorre/portolan-overture-catalog/issues",
+      "type": "text/html",
+      "title": "Report issues or contribute data"
+    },
+    {
+      "rel": "item",
+      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/items/places.json",
+      "type": "application/geo+json",
+      "title": "Points of interest (Overture Places)"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          24.15,
+          60.08,
+          24.8,
+          60.4
+        ]
+      ]
+    }
+  }
+}

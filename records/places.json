@@ -1,0 +1,92 @@
+{
+  "id": "places",
+  "type": "Feature",
+  "conformsTo": [
+    "http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/record-core"
+  ],
+  "time": null,
+  "bbox": [
+    24.15,
+    60.08,
+    24.8,
+    60.4
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          24.15,
+          60.08
+        ],
+        [
+          24.8,
+          60.08
+        ],
+        [
+          24.8,
+          60.4
+        ],
+        [
+          24.15,
+          60.4
+        ],
+        [
+          24.15,
+          60.08
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "type": "dataset",
+    "title": "Points of interest (Overture Places)",
+    "description": "Overture Maps global Places theme: planet-scale points of interest (businesses, amenities, services) with names, categories, and confidence. Cloud-native GeoParquet read in place directly from Overture's own public S3 release (s3://overturemaps-us-west-2/...); the data never leaves Overture's bucket and is not copied here. This Portolan catalog publishes only the discovery metadata and a query hint — DuckDB reads the remote Parquet over httpfs and filters to the area of interest at query time.",
+    "keywords": [
+      "points of interest",
+      "supermarkets",
+      "grocery",
+      "amenities",
+      "services",
+      "activity",
+      "global"
+    ],
+    "contacts": [
+      {
+        "name": "Overture Maps Foundation",
+        "roles": [
+          "provider"
+        ]
+      }
+    ],
+    "license": "CDLA-Permissive-2.0 / ODbL",
+    "themes": [
+      {
+        "scheme": "https://opensemanticinterchange.org",
+        "concepts": [
+          {
+            "id": "amenities & activity"
+          }
+        ]
+      }
+    ]
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/records/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/records/places.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "s3://overturemaps-us-west-2/release/2026-05-20.0/theme=places/type=place/*",
+      "type": "application/vnd.apache.parquet",
+      "title": "Remote GeoParquet — read in place"
+    }
+  ]
+}
