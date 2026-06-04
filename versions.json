@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "overture",
+  "created": "2026-06-04T08:27:33.464265+00:00",
+  "collections": {
+    "places": {
+      "current_version": "1.0.0",
+      "updated": "2026-06-04T08:28:03.337577Z",
+      "asset_count": 0,
+      "total_size_bytes": 0
+    }
+  },
+  "updated": "2026-06-04T08:28:03.337577Z"
+}

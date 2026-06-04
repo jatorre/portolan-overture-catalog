@@ -1,61 +1,44 @@
 {
   "type": "Catalog",
-  "stac_version": "1.0.0",
   "id": "overture",
-  "title": "🌍 Overture Maps Foundation (Portolan catalog)",
-  "description": "A Portolan catalog: git-sourced STAC + Apache Iceberg metadata, published to object storage as a static Iceberg REST catalog (ATTACH) + STAC + OGC API - Records + direct download. Data from Overture Maps Foundation.",
-  "portolan:catalog_type": "iceberg-rest-static",
-  "portolan:iceberg_endpoint": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog",
-  "portolan:datasets": 1,
-  "portolan:contributions": {
-    "via": "github",
-    "repo": "https://github.com/jatorre/portolan-overture-catalog",
-    "issues_url": "https://github.com/jatorre/portolan-overture-catalog/issues",
-    "accepts": [
-      "issue",
-      "pull_request"
-    ]
-  },
+  "stac_version": "1.1.0",
+  "description": "Overture Maps Foundation global open map data, published as a git-backed Portolan catalog.",
   "links": [
     {
       "rel": "root",
-      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/catalog.json",
-      "type": "application/json"
-    },
-    {
-      "rel": "self",
-      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/catalog.json",
-      "type": "application/json"
-    },
-    {
-      "rel": "alternate",
-      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/records/catalog.json",
+      "href": "./catalog.json",
       "type": "application/json",
-      "title": "Same catalogue as OGC API - Records"
+      "title": "Overture Maps Foundation"
     },
     {
-      "rel": "feedback",
+      "rel": "child",
+      "href": "./places/collection.json"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/jatorre/portolan-overture-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
       "href": "https://github.com/jatorre/portolan-overture-catalog/issues",
       "type": "text/html",
-      "title": "Report issues or contribute data"
+      "title": "Report issues / request data"
     },
     {
-      "rel": "item",
-      "href": "https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog/items/places.json",
-      "type": "application/geo+json",
-      "title": "Points of interest (Overture Places)"
+      "rel": "monitor",
+      "href": "https://github.com/jatorre/portolan-overture-catalog/commits/main.atom",
+      "type": "application/atom+xml",
+      "title": "Change feed"
     }
   ],
-  "extent": {
-    "spatial": {
-      "bbox": [
-        [
-          24.15,
-          60.08,
-          24.8,
-          60.4
-        ]
-      ]
-    }
-  }
+  "title": "Overture Maps Foundation",
+  "stac_extensions": [
+    "https://portolan-sdi.github.io/git-backed-catalog/v1.0.0/schema.json"
+  ],
+  "git:repository": "https://github.com/jatorre/portolan-overture-catalog",
+  "git:ref": "main",
+  "git:provider": "github",
+  "git:sovereign": false
 }

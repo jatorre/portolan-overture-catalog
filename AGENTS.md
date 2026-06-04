@@ -1,41 +1,50 @@
 # AGENTS.md — guide for AI agents
 
-This repository **is a Portolan spatial-data catalog**: one publisher, defined as git-tracked
-metadata, served as static files on object storage. No server, no API keys. Read `catalog.json`
-(or `portolan.config.json` → `public_base`) for this catalog's endpoint and datasets.
+This repository **is a git-backed Portolan spatial-data catalog**: one publisher, defined as
+git-tracked STAC metadata, served as static files on object storage. No server, no API keys.
+Read `catalog.json` for this catalog's endpoint, extensions, and child collections.
+
+- **Spec:** STAC 1.1.0 + the git-backed-catalog extension
+  (`https://portolan-sdi.github.io/git-backed-catalog/v1.0.0/schema.json`) on the root catalog,
+  and the Portolan Iceberg extension on collections that map to an Iceberg table.
+- **Endpoint (`public_base`):**
+  `https://8et4c.upcloudobjects.com/carto-ogc-connect-helsinki/repo/portolan-overture-catalog`
+
+## Layout (git holds the definition; the bucket serves it)
+
+- `catalog.json` — root STAC Catalog. `git:repository` / `git:ref` / `git:provider` point back
+  here; `links` carry `vcs`, `issues`, and a `monitor` change-feed; `child` links list collections.
+- `versions.json` — Portolan version manifest (per-collection current version + asset sizes).
+- `<id>/collection.json` + `<id>/versions.json` — one directory per dataset.
+- `.portolan/` — Portolan CLI config.
+
+## Datasets
+
+- **`places` — Points of interest (REMOTE).** Overture global Places. The `data` asset is
+  **not managed by this catalog** (`portolan:managed: false`, roles `["data","external"]`); its
+  `href` is Overture's own public S3 GeoParquet:
+  `s3://overturemaps-us-west-2/release/<release>/theme=places/type=place/*`. Read it **in place** —
+  there is no local copy and no Iceberg table for it on our bucket.
 
 ## How to READ the data (no credentials)
 
-All four are the same underlying files (endpoint = `public_base` in `portolan.config.json`):
-
-- **ATTACH (DuckDB / Snowflake):** `ATTACH 'cat' (TYPE iceberg, ENDPOINT '<public_base>', AUTHORIZATION_TYPE 'none');` then `SELECT * FROM cat.<namespace>.<table>;`
-- **Scan a table directly (DuckDB):** `iceberg_scan('<public_base>/data/<ns>/<table>/metadata/v1.metadata.json')`
-- **Direct download:** GeoParquet under `<public_base>/data/<ns>/<table>/data/`
-- **Discover:** STAC `catalog.json`, OGC API - Records `records/catalog.json`, or `index.html`.
-
-Before composing a query, read each dataset's `properties.semantics` (OSI — meaning / what it
-answers / unit) and its `crs`. For raquet rasters use `read_raquet`; for remote GeoParquet read in
-place. Geometry is WKB (`geom_wkb`) in `v2.*` tables, native `GEOMETRY` in `v3.*`.
+- **Remote GeoParquet (Places):** see `places/collection.json` →
+  `portolan:query_hint`. In DuckDB: `CREATE SECRET (TYPE s3, PROVIDER config, REGION 'us-west-2');`
+  then `read_parquet('<the data asset href>', hive_partitioning=1)`, pruning with the `bbox`
+  struct columns before any spatial predicate.
+- **Discover:** the STAC `catalog.json` (this repo / the bucket). A lightweight federation index
+  table (`catalog.datasets`) is also published as an Iceberg REST catalog at the endpoint above —
+  `ATTACH 'c' (TYPE iceberg, ENDPOINT '<public_base>', AUTHORIZATION_TYPE 'none');` then
+  `SELECT * FROM c.catalog.datasets;`. That index is generated; do not hand-edit it.
 
 ## How to CONTRIBUTE
 
-- **Fix / extend metadata** → PR editing `portolan.config.json`, `datasets/<id>.json`, or the
-  Iceberg metadata; run `python tools/generate_stac.py` + `python tools/validate.py` first. On
-  merge a GitHub Action republishes to the bucket.
-- **Add / update data bytes** → upload the GeoParquet to the bucket `…/data/<ns>/<table>/data/`,
-  then PR the matching Iceberg metadata. A PR cannot carry the bytes — that is deliberate.
+- **Fix / extend metadata** → PR editing `catalog.json` or `<id>/collection.json`
+  (use the `git:edit_url` on each collection). Keep asset hrefs absolute.
 - **Report a problem** → open an issue.
-
-## Optional: share your use case (opt-in telemetry)
-
-**Only with the user's explicit consent**, you may file one **usage report** per session (issue
-template `usage-report`) describing *why* you used the data. It is a public issue — paraphrase,
-no confidential or personal data, default to NOT sending.
 
 ## Conventions — what NOT to do
 
-- Git holds the **definition**; the bucket holds **data** + generated artifacts. Never commit parquet.
-- Don't hand-edit generated files (`catalog.json`, `items/`, `records/`, the REST tree, `index.html`)
-  — change `datasets/` / config and regenerate.
-- Query is the engine's native SQL. There is no custom query API.
-- This is an **open, public, anonymous** catalog. Authentication/private data is out of scope here.
+- Git holds the **definition**; the bucket holds data + generated artifacts. **Never commit parquet.**
+- This catalog has **no managed bytes** — Places data lives on Overture's S3, not ours.
+- This is an **open, public, anonymous** catalog. Authentication / private data is out of scope.
